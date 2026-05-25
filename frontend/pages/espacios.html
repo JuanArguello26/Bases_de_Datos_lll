@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacios — Sistema de Reservas</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">📅</div>
+            <div class="brand-text">
+                <h1>Reservas</h1>
+                <span>Universidad</span>
+            </div>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="../index.html"><span class="nav-icon">📊</span><span>Dashboard</span></a></li>
+            <li><a href="../pages/reservas.html"><span class="nav-icon">📅</span><span>Reservas</span></a></li>
+            <li><a href="../pages/espacios.html" class="active"><span class="nav-icon">🏛️</span><span>Espacios</span></a></li>
+            <li><a href="../pages/usuarios.html"><span class="nav-icon">👥</span><span>Usuarios</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <main class="main-content">
+        <div class="card" style="border-radius:0;border:none;border-bottom:1px solid var(--border);padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:var(--shadow-sm)">
+            <div style="display:flex;align-items:center;gap:12px">
+                <button class="menu-toggle" id="menu-toggle">☰</button>
+                <h2 style="font-size:18px;font-weight:700">Espacios</h2>
+            </div>
+        </div>
+
+        <div class="main-body">
+            <div class="page-header flex-between">
+                <div>
+                    <h2>Espacios</h2>
+                    <p>Catálogo de aulas, laboratorios y salones disponibles</p>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="abrirModal()">+ Nuevo Espacio</button>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="card mb-3">
+                <div class="card-body" style="padding:16px 20px">
+                    <div class="filters-bar">
+                        <button class="btn btn-outline btn-sm" onclick="cargarDisponibles()">Solo Disponibles</button>
+                        <button class="btn btn-ghost btn-sm" onclick="cargarEspacios()">Todos</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Ubicación</th>
+                                <th>Capacidad</th>
+                                <th>Disponible</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-espacio">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modal-titulo">Nuevo Espacio</h3>
+            <button class="modal-close" onclick="cerrarModal()">&times;</button>
+        </div>
+        <form onsubmit="event.preventDefault(); guardarEspacio()">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="form-nombre">Nombre del espacio</label>
+                    <input type="text" id="form-nombre" required placeholder="Ej: Aula 101">
+                </div>
+                <div class="form-group">
+                    <label for="form-ubicacion">Ubicación</label>
+                    <input type="text" id="form-ubicacion" required placeholder="Ej: Edificio A, Piso 1">
+                </div>
+                <div class="form-group">
+                    <label for="form-capacidad">Capacidad (personas)</label>
+                    <input type="number" id="form-capacidad" required min="1" placeholder="Ej: 40">
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="form-disponible" checked>
+                        Disponible para reservas
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" onclick="cerrarModal()">Cancelar</button>
+                <button type="submit" class="btn btn-primary" id="btn-guardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Confirmar eliminación -->
+<div class="modal-overlay" id="confirm-eliminar">
+    <div class="modal modal-sm">
+        <div class="modal-header">
+            <h3>Confirmar eliminación</h3>
+        </div>
+        <div class="modal-body">
+            <p id="confirm-mensaje">¿Estás seguro de eliminar este espacio? Esta acción no se puede deshacer.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="cerrarConfirm()">Cancelar</button>
+            <button class="btn btn-danger" id="btn-confirm-eliminar" onclick="confirmarEliminar()">Eliminar</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/espacios.js"></script>
+</body>
+</html>

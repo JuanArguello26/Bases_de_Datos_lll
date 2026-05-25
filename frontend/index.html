@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Sistema de Reservas</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">📅</div>
+            <div class="brand-text">
+                <h1>Reservas</h1>
+                <span>Universidad</span>
+            </div>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="index.html"><span class="nav-icon">📊</span><span>Dashboard</span></a></li>
+            <li><a href="pages/reservas.html"><span class="nav-icon">📅</span><span>Reservas</span></a></li>
+            <li><a href="pages/espacios.html"><span class="nav-icon">🏛️</span><span>Espacios</span></a></li>
+            <li><a href="pages/usuarios.html"><span class="nav-icon">👥</span><span>Usuarios</span></a></li>
+        </ul>
+    </aside>
+
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main -->
+    <main class="main-content">
+        <!-- Top bar -->
+        <div class="card" style="border-radius:0;border:none;border-bottom:1px solid var(--border);padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:var(--shadow-sm)">
+            <div style="display:flex;align-items:center;gap:12px">
+                <button class="menu-toggle" id="menu-toggle" aria-label="Menú">☰</button>
+                <h2 style="font-size:18px;font-weight:700">Dashboard</h2>
+            </div>
+        </div>
+
+        <div class="main-body">
+            <!-- Stats -->
+            <section class="stats-grid">
+                <div class="stat-card primary">
+                    <div class="stat-top">
+                        <span class="stat-label">Total Reservas</span>
+                        <div class="stat-icon">📅</div>
+                    </div>
+                    <span class="stat-value" id="stat-reservas">—</span>
+                    <span class="stat-desc">Reservas registradas</span>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-top">
+                        <span class="stat-label">Reservas Activas</span>
+                        <div class="stat-icon">✅</div>
+                    </div>
+                    <span class="stat-value" id="stat-activas">—</span>
+                    <span class="stat-desc">En curso actualmente</span>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-top">
+                        <span class="stat-label">Espacios</span>
+                        <div class="stat-icon">🏛️</div>
+                    </div>
+                    <span class="stat-value" id="stat-espacios">—</span>
+                    <span class="stat-desc">Espacios registrados</span>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-top">
+                        <span class="stat-label">Disponibles</span>
+                        <div class="stat-icon">🟢</div>
+                    </div>
+                    <span class="stat-value" id="stat-disponibles">—</span>
+                    <span class="stat-desc">Espacios disponibles</span>
+                </div>
+                <div class="stat-card purple">
+                    <div class="stat-top">
+                        <span class="stat-label">Usuarios</span>
+                        <div class="stat-icon">👥</div>
+                    </div>
+                    <span class="stat-value" id="stat-usuarios">—</span>
+                    <span class="stat-desc">Usuarios registrados</span>
+                </div>
+            </section>
+
+            <!-- Quick Access -->
+            <h3 class="section-title">Acceso Rápido</h3>
+            <section class="quick-grid">
+                <a class="quick-card" href="pages/reservas.html">
+                    <div class="qc-icon" style="background:#eef2ff;color:#6366f1">📅</div>
+                    <h3>Gestionar Reservas</h3>
+                    <p>Crear, consultar, modificar y cancelar reservas de espacios universitarios.</p>
+                    <div class="qc-action">Ir a Reservas →</div>
+                </a>
+                <a class="quick-card" href="pages/espacios.html">
+                    <div class="qc-icon" style="background:#fffbeb;color:#f59e0b">🏛️</div>
+                    <h3>Gestionar Espacios</h3>
+                    <p>Administrar aulas, laboratorios y salones disponibles para reserva.</p>
+                    <div class="qc-action">Ir a Espacios →</div>
+                </a>
+                <a class="quick-card" href="pages/usuarios.html">
+                    <div class="qc-icon" style="background:#faf5ff;color:#a855f7">👥</div>
+                    <h3>Gestionar Usuarios</h3>
+                    <p>Registrar y administrar los usuarios del sistema de reservas.</p>
+                    <div class="qc-action">Ir a Usuarios →</div>
+                </a>
+            </section>
+        </div>
+    </main>
+
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
